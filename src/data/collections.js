@@ -1,3 +1,5 @@
+import { photo } from '../lib/media';
+
 // Portfolio collections: editorial copy and order. Photographs come from the
 // built-in projects (content.js) or from /admin, matched by title.
 //
@@ -21,6 +23,11 @@
 //                  title exists.
 //  coverId         optional: id of the photo to use as cover (defaults to the first)
 //  service         the booking-experience service offered as "Book a session like this"
+//  photos          optional: photographs bundled with the site (src/assets, then
+//                  `npm run images`). Shown unless a CMS project with the same
+//                  title supplies its own.
+
+const cisa = (n, alt, caption = '') => ({ ...photo(`CISA-${n}`, alt), caption });
 
 export const plannedCollections = [
   {
@@ -30,10 +37,27 @@ export const plannedCollections = [
     category: 'Events',
     // Draft copy: review and replace with the details of the shoot.
     description:
-      'A gathering photographed as it unfolded: the conversations, the energy in the room and the people who gave the day its character.',
+      'An afternoon offline with the Computing and Informatics Students’ Association: board games on the lawn, friendly rivalries, and portraits of the people who gave the day its character.',
     order: 1,
     status: 'published',
     awaitingPhotos: true,
+    photos: [
+      cisa(1075740, 'Two friends embracing in front of the CISA Offline banner', 'Friends in front of the CISA Offline banner.'),
+      cisa(1075736, 'Students gathered on the lawn for games at CISA Offline', 'The lawn, decorated and full.'),
+      cisa(1075748, 'Students playing Ludo on a white mat', 'A tense game of Ludo.'),
+      cisa(1075747, 'Group of students sitting together on concrete stairs', 'Group portrait on the stairs.'),
+      cisa(1075726, 'Student in a white shirt and tie holding up a phone', ''),
+      cisa(1075744, 'Two students concentrating on a console game while friends watch', 'Console games, with an audience.'),
+      cisa(1075698, 'Smiling student in a pink top holding up both hands', ''),
+      cisa(1075696, 'Overhead view of students playing board games on the lawn', 'Scrabble, Jenga and Ludo from above.'),
+      cisa(1075707, 'Portrait of a smiling student in a grey bucket hat', ''),
+      cisa(1075703, 'Portrait of a student in sunglasses and a patterned dress', ''),
+      cisa(1075699, 'Student in a brown hijab giving a thumbs up', ''),
+      cisa(1075710, 'Student in a bucket hat laughing while carrying a ribbon roll', 'Setting up before the guests arrive.'),
+      cisa(1075708, 'Student in an argyle vest turning towards the camera', ''),
+      cisa(1075745, 'Two students seated, watching the games', ''),
+      cisa(1075735, 'Wide view of the CISA Offline gathering under the decorated walkway', ''),
+    ],
   },
   {
     title: 'CE PHENOM CHURCH',

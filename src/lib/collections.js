@@ -59,8 +59,13 @@ export function buildCollections(planned, projects) {
       // Entries without `awaitingPhotos` only add copy to an existing project:
       // if that project was deleted in /admin, the collection goes too.
       if (!match && !entry.awaitingPhotos) return [];
-      if (match) used.add(match);
-      return [fromProject(match, entry)];
+      if (match) {
+        used.add(match);
+        return [fromProject(match, entry)];
+      }
+      // Photographs bundled with the planned entry, until /admin supplies its own.
+      const bundled = entry.photos?.length ? { id: entry.slug, title: entry.title, media: entry.photos, source: 'bundled' } : null;
+      return [fromProject(bundled, entry)];
     });
 
   const rest = projects.filter((p) => !used.has(p)).map((p) => fromProject(p));

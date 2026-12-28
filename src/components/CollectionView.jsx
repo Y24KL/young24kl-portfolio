@@ -61,7 +61,7 @@ const CollectionView = ({ collection, next, onClose, onOpen }) => {
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-pale">In preparation</span>
             ) : (
               <button type="button" onClick={() => setViewing(0)} className="btn btn-ghost !min-h-10 !px-4 text-[11px]">
-                <Maximize2 className="h-3.5 w-3.5" /> <span className="max-sm:hidden">View</span> full screen
+                <Maximize2 className="h-3.5 w-3.5" /> <span><span className="max-sm:hidden">View </span>full screen</span>
               </button>
             )}
           </div>

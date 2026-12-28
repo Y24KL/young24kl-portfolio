@@ -27,7 +27,8 @@ const Cursor = () => {
       setLabel(target ? target.getAttribute('data-cursor') : '');
     };
     const leave = () => setVisible(false);
-    const press = () => setDown(true);
+    // A click usually opens something new under the pointer: drop the label until the next move.
+    const press = () => { setDown(true); setLabel(''); };
     const release = () => setDown(false);
     window.addEventListener('pointermove', move, { passive: true });
     document.documentElement.addEventListener('pointerleave', leave);

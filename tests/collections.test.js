@@ -87,6 +87,24 @@ describe('the real collection list', () => {
   it('has the four requested collections first, all in preparation without photos', () => {
     const list = buildCollections(plannedCollections, []);
     expect(list.slice(0, 4).map((c) => c.title)).toEqual(['CISA OFFLINE', 'CE PHENOM CHURCH', 'AG TECH', 'VEEK BIRTHDAY SHOOT']);
-    expect(list.every(isInPreparation)).toBe(true);
+    // CISA OFFLINE ships with its photographs; the other three await theirs.
+    expect(list[0].photos).toHaveLength(15);
+    expect(list[0].cover.id).toBe('CISA-1075740');
+    expect(list.slice(1).every(isInPreparation)).toBe(true);
+  });
+});
+
+describe('bundled photographs', () => {
+  const entry = { ...planned[0], photos: [img('x'), img('y')] };
+  it('fill a planned collection that has no matching project', () => {
+    const [c] = buildCollections([entry], []);
+    expect(c.photos.map((p) => p.id)).toEqual(['x', 'y']);
+    expect(c.cover.id).toBe('x');
+    expect(c.source).toBe('bundled');
+  });
+  it('give way to a CMS project with the same title', () => {
+    const cms = fromCmsDoc('c9', { title: 'Cisa Offline', images: [{ id: 'm1', url: 'https://x/1.jpg', type: 'image' }] });
+    const [c] = buildCollections([entry], [cms]);
+    expect(c.photos.map((p) => p.id)).toEqual(['m1']);
   });
 });

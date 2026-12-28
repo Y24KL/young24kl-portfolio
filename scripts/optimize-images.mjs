@@ -54,7 +54,7 @@ for (const file of files) {
   console.log(`${file.padEnd(16)} ${width}x${height} -> ${sizes.join(', ')}`);
 }
 
-await writeFile(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 
 // 1200x630 Open Graph card for link previews (WhatsApp, iMessage, X, etc.).
 const og = path.join(root, 'public/og-image.jpg');
