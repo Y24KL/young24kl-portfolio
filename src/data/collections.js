@@ -33,6 +33,7 @@ const cisa = bundled('CISA');
 const agTech = bundled('AGTECH');
 const cePhenom = bundled('CEPHENOM');
 const veek = bundled('VEEK');
+const freshers = bundled('FRESHERS');
 
 export const plannedCollections = [
   {
@@ -124,6 +125,29 @@ export const plannedCollections = [
       veek(387513, 'Smiling man in a black cap and hoodie in front of an ivy wall', ''),
     ],
   },
+  {
+    title: 'FRESHERS ORIENTATION',
+    slug: 'freshers-orientation',
+    service: 'event',
+    category: 'Events',
+    description:
+      'A freshers’ orientation: speakers and panellists at the microphone, questions from a full room, and everyone together under the banner at the end.',
+    order: 5,
+    status: 'published',
+    awaitingPhotos: true,
+    photos: [
+      freshers(11292, 'Woman in a lilac hijab speaking into a microphone on a panel', 'On the panel.'),
+      freshers(11290, 'Speaker in a blue T-shirt presenting with a microphone beside a screen', ''),
+      freshers(11300, 'Woman in a patterned blouse and glasses speaking into a microphone', ''),
+      freshers(11297, 'Man in a maroon T-shirt gesturing as he speaks into a microphone', ''),
+      freshers(11299, 'Student in a yellow palm-print shirt asking a question from a full room', 'A question from the floor.'),
+      freshers(11291, 'Man in a denim jacket and tie raising a hand as he speaks', ''),
+      freshers(11296, 'Man in glasses and a light blue shirt holding a microphone', ''),
+      freshers(11293, 'Two guests listening from their seats', 'Listening closely.'),
+      freshers(8913, 'Man in a tan kaftan seated with his hand at his chin', ''),
+      freshers(11288, 'Group photo of speakers and organisers in front of the Freshers Orientation banner', 'Together under the banner.'),
+    ],
+  },
 
   // Earlier work that ships with the site. These only add copy and order.
   {
@@ -133,7 +157,7 @@ export const plannedCollections = [
     category: 'Campaign',
     description:
       'Low-key studio light, deep shadow and a new jersey. A launch campaign built on strong silhouettes and stronger attitude.',
-    order: 5,
+    order: 6,
     status: 'published',
     awaitingPhotos: false,
   },
@@ -144,7 +168,7 @@ export const plannedCollections = [
     category: 'Events',
     description:
       'A week of campus life after dark: neon, laughter and portraits of the people who made the hall feel like home.',
-    order: 6,
+    order: 7,
     status: 'published',
     awaitingPhotos: false,
   },
@@ -155,7 +179,7 @@ export const plannedCollections = [
     category: 'Sports',
     description:
       'Courtside at the CSC HOD Games. Speed, contact and concentration, frozen at the decisive instant.',
-    order: 7,
+    order: 8,
     status: 'published',
     awaitingPhotos: false,
   },
