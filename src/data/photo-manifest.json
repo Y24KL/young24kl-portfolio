@@ -53,6 +53,78 @@
       2048
     ]
   },
+  "CEPHENOM-898260": {
+    "width": 2576,
+    "height": 1450,
+    "widths": [
+      640,
+      1280,
+      2048
+    ]
+  },
+  "CEPHENOM-898373": {
+    "width": 1450,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1450
+    ]
+  },
+  "CEPHENOM-898399": {
+    "width": 1449,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1449
+    ]
+  },
+  "CEPHENOM-898424": {
+    "width": 1449,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1449
+    ]
+  },
+  "CEPHENOM-898425": {
+    "width": 2576,
+    "height": 1449,
+    "widths": [
+      640,
+      1280,
+      2048
+    ]
+  },
+  "CEPHENOM-898440": {
+    "width": 2576,
+    "height": 1450,
+    "widths": [
+      640,
+      1280,
+      2048
+    ]
+  },
+  "CEPHENOM-898495": {
+    "width": 2576,
+    "height": 1450,
+    "widths": [
+      640,
+      1280,
+      2048
+    ]
+  },
+  "CEPHENOM-898571": {
+    "width": 1449,
+    "height": 2576,
+    "widths": [
+      640,
+      1280,
+      1449
+    ]
+  },
   "CISA-1075696": {
     "width": 2352,
     "height": 1568,

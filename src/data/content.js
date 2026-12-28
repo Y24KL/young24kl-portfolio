@@ -116,7 +116,7 @@ export const services = [
     short: 'Church & Ministry',
     desc: 'Respectful photography of worship and ministry: services, conferences and the leaders who carry the vision.',
     items: ['Church services', 'Ministry events', 'Conferences', 'Special church celebrations', 'Ministry and leadership portraits'],
-    image: null,
+    image: photo('CEPHENOM-898440', 'Man in a blue agbada speaking into a microphone at CE Phenom Church'),
   },
   {
     id: 'lifestyle',

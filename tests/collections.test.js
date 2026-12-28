@@ -87,11 +87,12 @@ describe('the real collection list', () => {
   it('has the four requested collections first, all in preparation without photos', () => {
     const list = buildCollections(plannedCollections, []);
     expect(list.slice(0, 4).map((c) => c.title)).toEqual(['CISA OFFLINE', 'CE PHENOM CHURCH', 'AG TECH', 'VEEK BIRTHDAY SHOOT']);
-    // CISA OFFLINE and AG TECH ship with their photographs; the other two await theirs.
+    // Three collections ship with their photographs; VEEK BIRTHDAY SHOOT awaits its own.
     expect(list[0].photos).toHaveLength(15);
     expect(list[0].cover.id).toBe('CISA-1075740');
     expect(list.find((c) => c.slug === 'ag-tech').photos).toHaveLength(6);
-    expect(list.filter(isInPreparation).map((c) => c.title)).toEqual(['CE PHENOM CHURCH', 'VEEK BIRTHDAY SHOOT']);
+    expect(list.find((c) => c.slug === 'ce-phenom-church').photos).toHaveLength(8);
+    expect(list.filter(isInPreparation).map((c) => c.title)).toEqual(['VEEK BIRTHDAY SHOOT']);
   });
 });
 

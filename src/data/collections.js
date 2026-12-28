@@ -31,6 +31,7 @@ import { photo } from '../lib/media';
 const bundled = (prefix) => (n, alt, caption = '') => ({ ...photo(`${prefix}-${n}`, alt), caption });
 const cisa = bundled('CISA');
 const agTech = bundled('AGTECH');
+const cePhenom = bundled('CEPHENOM');
 
 export const plannedCollections = [
   {
@@ -68,10 +69,20 @@ export const plannedCollections = [
     service: 'church',
     category: 'Church & Ministry',
     description:
-      'Worship, fellowship and the quiet moments in between. A record of a church family gathered with purpose.',
+      'A special service at CE Phenom Church: friends in their best whites at the photo wall, and words shared from the pulpit beneath warm gold drapes.',
     order: 2,
     status: 'published',
     awaitingPhotos: true,
+    photos: [
+      cePhenom(898440, 'Man in a blue and white agbada smiling as he speaks into a microphone', 'Joy at the microphone.'),
+      cePhenom(898425, 'Two men in white posing in front of the photo wall', 'Friends at the photo wall.'),
+      cePhenom(898495, 'Woman in black laughing as she speaks at a glass pulpit', ''),
+      cePhenom(898260, 'Man in a cream agbada speaking from the glass pulpit', 'A word from the pulpit.'),
+      cePhenom(898424, 'Woman in a striped white shirt waving outside the church', ''),
+      cePhenom(898373, 'Woman with blonde hair adjusting her sunglasses in front of the photo wall', ''),
+      cePhenom(898399, 'Smiling man in a burgundy shirt and striped tie in front of the photo wall', ''),
+      cePhenom(898571, 'Smiling man in white making a peace sign outdoors', ''),
+    ],
   },
   {
     title: 'AG TECH',
