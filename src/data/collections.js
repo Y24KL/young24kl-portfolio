@@ -27,7 +27,10 @@ import { photo } from '../lib/media';
 //                  `npm run images`). Shown unless a CMS project with the same
 //                  title supplies its own.
 
-const cisa = (n, alt, caption = '') => ({ ...photo(`CISA-${n}`, alt), caption });
+// Bundled photographs: src/assets/<PREFIX>-<number>.jpg, processed by `npm run images`.
+const bundled = (prefix) => (n, alt, caption = '') => ({ ...photo(`${prefix}-${n}`, alt), caption });
+const cisa = bundled('CISA');
+const agTech = bundled('AGTECH');
 
 export const plannedCollections = [
   {
@@ -76,10 +79,18 @@ export const plannedCollections = [
     service: 'corporate',
     category: 'Corporate',
     description:
-      'Corporate photography for AG Tech: the people behind the work, photographed with clarity and quiet confidence.',
+      'At the Innovation Fair: an on-stage conversation in front of the green wall, and a walk through the exhibition floor meeting the teams behind each stand.',
     order: 3,
     status: 'published',
     awaitingPhotos: true,
+    photos: [
+      agTech(586312, 'Speaker in a gold cap gesturing as he talks on stage', 'Mid-thought, on stage.'),
+      agTech(586308, 'Two speakers in black agbada seated in front of the Innovation Fair wall', 'A conversation in front of the Innovation Fair wall.'),
+      agTech(586309, 'Speaker explaining with both hands while the other listens', ''),
+      agTech(586304, 'The younger speaker answering a question, phone in hand', ''),
+      agTech(586319, 'A guest listening as an exhibitor explains the Flow Research stand', 'On the exhibition floor.'),
+      agTech(586289, 'Guests talking with an exhibitor between rows of booths', ''),
+    ],
   },
   {
     title: 'VEEK BIRTHDAY SHOOT',

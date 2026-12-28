@@ -89,7 +89,7 @@ export const services = [
     short: 'Corporate',
     desc: 'Credible, consistent imagery for organisations: executives, teams and the moments that show how your business really works.',
     items: ['Corporate headshots', 'Executive portraits', 'Team photography', 'Corporate events', 'Business and organisational photography'],
-    image: null,
+    image: photo('AGTECH-586308', 'Two speakers in conversation on stage at the Innovation Fair'),
   },
   {
     id: 'event',
