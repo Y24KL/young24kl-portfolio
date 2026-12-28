@@ -7,14 +7,15 @@ import { useModal } from '../lib/useModal';
 const SWIPE = 60;
 
 function preload(item) {
-  if (!item || item.type === 'video') return;
+  if (!item) return;
   const img = new Image();
   if (item.srcSet) { img.sizes = '100vw'; img.srcset = item.srcSet; }
   img.src = item.full || item.src;
 }
 
-// Full-screen viewer. Arrow keys / buttons / swipe navigate, Escape closes,
-// focus is trapped inside while open and restored on close.
+// Full-screen photograph viewer. Arrow keys / buttons / swipe navigate, Escape
+// closes, focus is trapped inside while open and restored on close. Shows the
+// full-resolution rendition and the photo's caption when it has one.
 const Lightbox = ({ title, items, startIndex = 0, onClose }) => {
   const ref = useModal(true, onClose);
   const reduce = useReducedMotion();
@@ -83,33 +84,24 @@ const Lightbox = ({ title, items, startIndex = 0, onClose }) => {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: dir * -offset, scale: reduce ? 1 : 0.98 }}
             transition={{ duration: 0.55, ease: EASE }}
-            drag={count > 1 && item.type !== 'video' ? 'x' : false}
+            drag={count > 1 ? 'x' : false}
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.18}
             onDragEnd={(_, info) => {
               if (info.offset.x < -SWIPE) go(1);
               else if (info.offset.x > SWIPE) go(-1);
             }}
-            className="flex h-full w-full touch-pan-y items-center justify-center"
+            className="flex h-full w-full touch-pan-y flex-col items-center justify-center gap-4"
           >
-            {item.type === 'video' ? (
-              <video
-                src={item.src}
-                controls
-                playsInline
-                preload="metadata"
-                className="max-h-full max-w-full rounded-md shadow-2xl"
-              />
-            ) : (
-              <img
-                src={item.full || item.src}
-                srcSet={item.srcSet}
-                sizes="100vw"
-                alt={item.alt || `${title}, photo ${index + 1} of ${count}`}
-                draggable={false}
-                className="max-h-full max-w-full select-none rounded-[3px] object-contain shadow-[0_40px_120px_-30px_rgb(0_0_0/1)]"
-              />
-            )}
+            <img
+              src={item.full || item.src}
+              srcSet={item.srcSet}
+              sizes="100vw"
+              alt={item.alt || item.caption || `${title}, photograph ${index + 1} of ${count}`}
+              draggable={false}
+              className="min-h-0 max-w-full flex-1 select-none rounded-[3px] object-contain shadow-[0_40px_120px_-30px_rgb(0_0_0/1)]"
+            />
+            {item.caption && <p className="max-w-2xl shrink-0 px-4 text-center text-sm leading-relaxed text-mist">{item.caption}</p>}
           </motion.div>
         </AnimatePresence>
 
@@ -141,23 +133,19 @@ const Lightbox = ({ title, items, startIndex = 0, onClose }) => {
           <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className="grid h-11 w-11 place-items-center rounded-full bg-white/[0.06] text-bone md:hidden">
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <div className="hidden max-w-full gap-2 overflow-x-auto md:flex" role="group" aria-label="Photos in this project">
+          <div className="hidden max-w-full gap-2 overflow-x-auto md:flex" role="group" aria-label="Photographs in this collection">
             {items.map((m, i) => (
               <button
                 key={m.id + i}
                 type="button"
                 onClick={() => setState([i, i > index ? 1 : -1])}
-                aria-label={`Show photo ${i + 1}`}
+                aria-label={`Show photograph ${i + 1}`}
                 aria-current={i === index ? 'true' : undefined}
                 className={`relative h-14 w-11 shrink-0 overflow-hidden rounded-[3px] transition-all duration-300 ${
                   i === index ? 'opacity-100 ring-1 ring-gold-light' : 'opacity-40 hover:opacity-80'
                 }`}
               >
-                {m.type === 'video' ? (
-                  <video src={m.src} muted preload="metadata" className="h-full w-full object-cover" />
-                ) : (
-                  <img src={m.placeholder || m.src} alt="" className="h-full w-full object-cover" loading="lazy" />
-                )}
+                <img src={m.placeholder || m.src} alt="" className="h-full w-full object-cover" loading="lazy" />
               </button>
             ))}
           </div>

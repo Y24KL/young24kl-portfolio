@@ -180,7 +180,7 @@ const Uploader = ({ project, push }) => {
             id: mediaId,
             url,
             storagePath,
-            type: file.type.startsWith('video/') ? 'video' : 'image',
+            type: 'image',
             layoutSize: 'standard',
           };
           try {
@@ -250,8 +250,8 @@ const Uploader = ({ project, push }) => {
         <div className="flex items-center gap-3">
           <UploadCloud className="h-6 w-6 shrink-0 text-gold" />
           <p className="text-sm text-mist">
-            Drag photos or videos here, or choose files.
-            <span className="block text-xs text-dim">Images up to {LIMITS.imageBytes / 1024 / 1024} MB · videos up to {LIMITS.videoBytes / 1024 / 1024} MB</span>
+            Drag photographs here, or choose files.
+            <span className="block text-xs text-dim">JPEG, PNG, WebP or HEIC, up to {LIMITS.imageBytes / 1024 / 1024} MB each</span>
           </p>
         </div>
         <button
@@ -261,9 +261,9 @@ const Uploader = ({ project, push }) => {
           className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-gold-light px-5 text-sm font-semibold text-ink transition hover:bg-gold disabled:opacity-50"
         >
           {busy ? <Spinner /> : <UploadCloud className="h-4 w-4" />}
-          {busy ? 'Uploading…' : 'Upload media'}
+          {busy ? 'Uploading…' : 'Upload photos'}
         </button>
-        <input ref={inputRef} type="file" multiple accept="image/*,video/*" className="sr-only" tabIndex={-1} onChange={(e) => handleFiles(e.target.files)} />
+        <input ref={inputRef} type="file" multiple accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => handleFiles(e.target.files)} />
       </div>
 
       {queue.length > 0 && (
@@ -369,7 +369,7 @@ const MediaGrid = ({ project, push, confirm }) => {
               <img src={item.url} alt={`Item ${index + 1} in ${project.title}`} loading="lazy" className="h-full w-full object-cover" />
             )}
             <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5 rounded-md bg-black/70 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-bone backdrop-blur">
-              {item.type === 'video' ? <Film className="h-3 w-3 text-gold" /> : <ImageIcon className="h-3 w-3 text-gold" />}
+              {item.type === 'video' ? <><Film className="h-3 w-3 text-gold" /> Not shown on site ·</> : <ImageIcon className="h-3 w-3 text-gold" />}
               {index + 1}
             </span>
             {index === 0 && (
@@ -518,7 +518,7 @@ const AdminDashboard = ({ user, projects, status, loadError, featuredImported, o
           </div>
           <div className="flex items-center gap-1 sm:gap-2">
             <span className="hidden max-w-[16rem] truncate text-xs text-dim md:block">{user.email}</span>
-            <a href="/#work" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-mist hover:bg-white/5 hover:text-bone">
+            <a href="/#portfolio" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-mist hover:bg-white/5 hover:text-bone">
               <ExternalLink className="h-3.5 w-3.5" /> <span className="hidden sm:inline">View site</span>
             </a>
             <button type="button" onClick={onSignOut} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs font-medium text-bone hover:bg-white/5">

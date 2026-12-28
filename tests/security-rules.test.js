@@ -128,6 +128,8 @@ describe('storage', () => {
     await assertFails(uploadBytes(ref(userStorage, 'portfolio/x/test.png'), png, { contentType: 'image/png' }));
     const adminStorage = env.authenticatedContext(ADMIN_UID).storage();
     await assertFails(uploadBytes(ref(adminStorage, 'portfolio/x/run.js'), png, { contentType: 'text/javascript' }));
+    // Photography only: videos are refused even from admins.
+    await assertFails(uploadBytes(ref(adminStorage, 'portfolio/x/clip.mp4'), png, { contentType: 'video/mp4' }));
     await assertFails(uploadBytes(ref(adminStorage, 'other/test.png'), png, { contentType: 'image/png' }));
   });
 });

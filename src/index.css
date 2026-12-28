@@ -191,3 +191,91 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------ v2 */
+@layer components {
+  /* Inputs with the label above (used by the booking experience). */
+  .field-plain {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.85rem 1rem;
+    font-size: 1rem; /* >=16px stops iOS zoom-on-focus */
+    color: var(--color-bone);
+    background: rgb(255 255 255 / 0.03);
+    border: 1px solid rgb(243 238 228 / 0.14);
+    border-radius: 0.875rem;
+    outline: none;
+    color-scheme: dark;
+    transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+  }
+  .field-plain::placeholder { color: var(--color-dim); }
+  .field-plain:focus {
+    border-color: var(--color-gold-pale);
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: 0 0 0 4px rgb(212 175 55 / 0.12);
+  }
+  .field-plain[aria-invalid="true"] { border-color: #f08b7a; }
+
+  /* Glass: translucent surface, used sparingly over photography. */
+  .glass {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+    border: 1px solid rgb(243 238 228 / 0.1);
+    -webkit-backdrop-filter: blur(22px) saturate(1.2);
+    backdrop-filter: blur(22px) saturate(1.2);
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  /* Selectable option (radio / checkbox wrapped in a label). */
+  .option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.125rem;
+    border: 1px solid rgb(243 238 228 / 0.12);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.025);
+    color: var(--color-mist);
+    cursor: pointer;
+    transition: border-color 0.3s var(--ease-cinema), background-color 0.3s var(--ease-cinema), color 0.3s, transform 0.2s var(--ease-cinema);
+  }
+  .option:hover { border-color: rgb(229 192 107 / 0.5); color: var(--color-bone); }
+  .option:active { transform: scale(0.985); }
+  .option:has(input:checked) {
+    border-color: var(--color-gold-light);
+    background: rgb(212 175 55 / 0.1);
+    color: var(--color-bone);
+  }
+  .option:has(input:focus-visible) { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+  .option-mark {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgb(243 238 228 / 0.3);
+    transition: background-color 0.25s, border-color 0.25s;
+  }
+  .option-mark.square { border-radius: 0.35rem; }
+  .option:has(input:checked) .option-mark { background: var(--color-gold-light); border-color: var(--color-gold-light); color: #0a0a0a; }
+}
+
+/* Placeholder cover for collections whose photographs are not in yet. */
+.placeholder-plate {
+  background-color: #121214;
+  background-image:
+    radial-gradient(ellipse at var(--ph-x, 30%) var(--ph-y, 20%), rgb(212 175 55 / 0.16), transparent 60%),
+    repeating-linear-gradient(135deg, rgb(243 238 228 / 0.035) 0 1px, transparent 1px 14px);
+}
+
+/* Desktop cursor accent (the system cursor stays visible). */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.45));
+}

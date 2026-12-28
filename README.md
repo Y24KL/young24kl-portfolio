@@ -24,6 +24,20 @@ React 19 + Vite + Tailwind CSS 4 + Framer Motion, with Firebase (Firestore, Auth
 
 The JPG masters are never shipped; only the WebP renditions are served, from stable `/portfolio/...` URLs.
 
+## Collections (the portfolio)
+
+The portfolio is built from collections. `src/data/collections.js` sets each collection's title, slug (its address, `/portfolio/<slug>`), category, description, display order, status, and the booking service its "Book a session like this" button opens. The photographs come from the CMS (`/admin`) or from `featuredProjects`; `src/lib/collections.js` matches them by title.
+
+- **CISA OFFLINE, CE PHENOM CHURCH, AG TECH and VEEK BIRTHDAY SHOOT** are marked `awaitingPhotos: true`. Until they have photographs, they show a labelled "Photographs coming soon" placeholder: a designed frame, never a stock or borrowed photo.
+- **To add photographs:** in `/admin`, create a project with exactly the same title (for example `AG TECH`) and upload the photos. The placeholder is replaced automatically, the photo count appears, and the first photo becomes the cover unless one is chosen. Each photo's caption and alt text are shown in the gallery and the full-screen viewer.
+- A description written in `/admin` takes priority over the draft in `collections.js`. Review the four draft descriptions before launch.
+- Set a project's status to `draft` to hide it from the site.
+- Only photographs are accepted. The admin refuses other files, and `storage.rules` allows only `image/*` under 25 MB. **Re-deploy `storage.rules`** (or paste them into the Firebase console) for that limit to apply.
+
+## Enquiries
+
+The "Book a session" experience (`src/components/EnquiryExperience.jsx`, logic in `src/lib/enquiry.js`) sends each enquiry to the existing Formspree form (`FORMSPREE_ENDPOINT` in `src/data/content.js`), including the visitor's answers, contact details and preferred contact method. A visitor's answers are kept in `sessionStorage` until the enquiry is sent.
+
 ## Built-in projects and the CMS
 
 CSC HOD Games, Shodeinde Hall Week and NACOS Jersey Launch ship with the site (`featuredProjects` in `src/data/content.js`). Until they are imported, `/admin` shows an **Import built-in projects** card. Importing writes them to Firestore (pointing at the `/portfolio/...` photos, so no Storage is needed) and sets `settings/site.featuredImported = true`. From then on the CMS is the only source: edits, reordering and deletions apply to the public site.

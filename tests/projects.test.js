@@ -81,13 +81,13 @@ describe('built-in project import', () => {
 describe('validation', () => {
   const file = (type, size, name = 'f') => ({ type, size, name });
 
-  it('accepts images and videos within the storage.rules limits', () => {
+  it('accepts images within the storage.rules limits', () => {
     expect(validateUpload(file('image/jpeg', 5e6))).toBeNull();
-    expect(validateUpload(file('video/mp4', 100e6))).toBeNull();
   });
 
-  it('rejects other types and oversized files', () => {
-    expect(validateUpload(file('application/pdf', 10))).toMatch(/only image or video/);
+  it('rejects videos, other types and oversized files (photography only)', () => {
+    expect(validateUpload(file('video/mp4', 10e6))).toMatch(/only photographs/);
+    expect(validateUpload(file('application/pdf', 10))).toMatch(/only photographs/);
     expect(validateUpload(file('image/png', 30 * 1024 * 1024))).toMatch(/under 25 MB/);
   });
 

@@ -4,14 +4,15 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import logo from '../assets/logo.webp';
 import { EASE } from '../lib/motion';
 import { useModal } from '../lib/useModal';
+import { useEnquiry } from '../lib/enquiryContext';
 import { INSTAGRAM_URL } from '../data/content';
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Portfolio', href: '#portfolio' },
   { label: 'Services', href: '#services' },
-  { label: 'Vision', href: '#vision' },
-  { label: 'Team', href: '#team' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Let’s Connect', href: '#connect' },
 ];
 
 export const Wordmark = ({ size = 'md' }) => (
@@ -45,9 +46,9 @@ function useActiveSection(ids) {
   return active;
 }
 
-const SECTION_IDS = ['home', ...NAV_LINKS.map((l) => l.href.slice(1))];
+const SECTION_IDS = NAV_LINKS.map((l) => l.href.slice(1));
 
-const MobileMenu = ({ onClose, onNavigate }) => {
+const MobileMenu = ({ onClose, onNavigate, onBook }) => {
   const ref = useModal(true, onClose);
   return (
     <motion.div
@@ -60,7 +61,7 @@ const MobileMenu = ({ onClose, onNavigate }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.25 } }}
       transition={{ duration: 0.35, ease: EASE }}
-      className="fixed inset-0 z-[60] flex flex-col bg-ink/95 backdrop-blur-2xl"
+      className="fixed inset-0 z-[60] flex flex-col bg-ink/[0.94] backdrop-blur-2xl"
       style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="container-x flex h-20 items-center justify-between">
@@ -84,9 +85,9 @@ const MobileMenu = ({ onClose, onNavigate }) => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.06 + idx * 0.05, duration: 0.6, ease: EASE }}
-            className="group flex items-baseline justify-between border-b border-white/[0.07] py-4 font-display text-4xl text-bone"
+            className="group flex items-baseline justify-between border-b border-white/[0.07] py-4 font-display text-[clamp(2.25rem,10vw,3rem)] leading-none text-bone"
           >
-            {link.label}
+            <span className="transition-transform duration-500 ease-[var(--ease-cinema)] group-hover:translate-x-2">{link.label}</span>
             <span className="font-sans text-xs tracking-[0.3em] text-dim group-hover:text-gold-pale">
               0{idx + 1}
             </span>
@@ -95,7 +96,7 @@ const MobileMenu = ({ onClose, onNavigate }) => {
       </nav>
 
       <div className="container-x flex flex-col gap-4 pb-8">
-        <a href="#contact" onClick={(e) => { e.preventDefault(); onNavigate('#contact'); }} className="btn btn-gold w-full">Book a Session</a>
+        <button type="button" onClick={onBook} className="btn btn-gold w-full">Book a session</button>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">
           @24klvisuals <ArrowUpRight className="h-4 w-4" />
         </a>
@@ -109,6 +110,7 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pendingHref, setPendingHref] = useState(null);
   const active = useActiveSection(SECTION_IDS);
+  const { openEnquiry } = useEnquiry();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -120,10 +122,10 @@ const Navbar = () => {
   return (
     <>
       <a
-        href="#work"
+        href="#portfolio"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
       >
-        Skip to the work
+        Skip to the portfolio
       </a>
       <header
         className="fixed inset-x-0 top-0 z-50 transition-[padding] duration-500"
@@ -143,7 +145,7 @@ const Navbar = () => {
             </a>
 
             <div className="hidden items-center gap-1 lg:flex">
-              {NAV_LINKS.slice(0, 4).map((link) => {
+              {NAV_LINKS.map((link) => {
                 const isActive = active === link.href.slice(1);
                 return (
                   <a
@@ -168,9 +170,9 @@ const Navbar = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <a href="#contact" className="btn btn-gold hidden !min-h-10 !px-5 text-[11px] sm:inline-flex">
-                Book a Session
-              </a>
+              <button type="button" onClick={() => openEnquiry()} className="btn btn-gold hidden !min-h-10 !px-5 text-[11px] sm:inline-flex">
+                Book a session
+              </button>
               <button
                 type="button"
                 className="grid h-11 w-11 place-items-center rounded-full text-bone lg:hidden"
@@ -192,6 +194,7 @@ const Navbar = () => {
           if (!pendingHref) return;
           const href = pendingHref;
           setPendingHref(null);
+          if (href === 'book') { openEnquiry(); return; }
           requestAnimationFrame(() => {
             document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
             history.replaceState(null, '', href);
@@ -202,6 +205,7 @@ const Navbar = () => {
           <MobileMenu
             onClose={() => setMenuOpen(false)}
             onNavigate={(href) => { setPendingHref(href); setMenuOpen(false); }}
+            onBook={() => { setPendingHref('book'); setMenuOpen(false); }}
           />
         )}
       </AnimatePresence>

@@ -14,8 +14,8 @@ const FilmStrip = () => {
   return (
     <section ref={ref} aria-label="From the archive" className="relative overflow-hidden py-16 md:py-24">
       <div className="container-x mb-8 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.3em] text-dim">
-        <span>From the archive</span>
-        <span className="hidden sm:inline">Portraits · Events · Courtside</span>
+        <span>Contact sheet · from the archive</span>
+        <span className="hidden sm:inline">Portraits · Events · Celebrations</span>
       </div>
       <motion.ul style={{ x }} className="flex w-max gap-4 pl-5 md:gap-6 md:pl-12">
         {archiveFrames.map((frame, i) => (

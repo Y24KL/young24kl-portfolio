@@ -2,19 +2,20 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Wordmark } from './Navbar';
 import { inView, reveal, stagger } from '../lib/motion';
-import { INSTAGRAM_URL } from '../data/content';
+import { useEnquiry } from '../lib/enquiryContext';
+import { INSTAGRAM_URL, services } from '../data/content';
 
 const FOOTER_LINKS = [
-  { label: 'Work', href: '#work' },
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Portfolio', href: '#portfolio' },
   { label: 'Services', href: '#services' },
-  { label: 'Vision', href: '#vision' },
-  { label: 'Team', href: '#team' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Let’s Connect', href: '#connect' },
 ];
 
-const SERVICES = ['Photography', 'Videography', 'Video Editing', 'Motion Graphics'];
-
-const Footer = () => (
+const Footer = () => {
+  const { openEnquiry } = useEnquiry();
+  return (
   <footer className="relative overflow-hidden border-t border-white/[0.06] bg-black" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
     <div className="container-x pt-24 md:pt-32">
       <motion.div variants={stagger(0.1)} {...inView} className="flex flex-col gap-10 border-b border-white/[0.08] pb-20 md:flex-row md:items-end md:justify-between">
@@ -24,9 +25,9 @@ const Footer = () => (
         >
           Creating a visual masterpiece, <em className="font-medium italic text-gold-light">one frame at a time.</em>
         </motion.p>
-        <motion.a variants={reveal} href="#contact" className="btn btn-gold shrink-0 self-start md:self-auto">
-          Start a project <ArrowUpRight className="h-4 w-4" />
-        </motion.a>
+        <motion.button type="button" variants={reveal} onClick={() => openEnquiry()} className="btn btn-gold shrink-0 self-start md:self-auto">
+          Book a session <ArrowUpRight className="h-4 w-4" />
+        </motion.button>
       </motion.div>
 
       <div className="grid gap-12 py-16 md:grid-cols-12">
@@ -35,8 +36,8 @@ const Footer = () => (
             <Wordmark />
           </a>
           <p className="mt-5 max-w-sm leading-relaxed text-dim">
-            Cinematic photography, videography, video editing and motion graphics crafted with
-            precision and intent.
+            Portrait, corporate, event, celebration, church and creative photography, made with
+            intention and an eye for the moments that matter.
           </p>
           <a
             href={INSTAGRAM_URL}
@@ -67,10 +68,14 @@ const Footer = () => (
         </nav>
 
         <div className="md:col-span-3">
-          <h2 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.26em] text-bone">Services</h2>
+          <h2 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.26em] text-bone">Photography</h2>
           <ul className="space-y-1">
-            {SERVICES.map((service) => (
-              <li key={service} className="flex min-h-9 items-center text-sm text-dim">{service}</li>
+            {services.map((s) => (
+              <li key={s.id}>
+                <button type="button" onClick={() => openEnquiry(s.id)} className="inline-flex min-h-9 items-center text-left text-sm text-dim transition-colors hover:text-gold-light">
+                  {s.short}
+                </button>
+              </li>
             ))}
           </ul>
         </div>
@@ -90,6 +95,7 @@ const Footer = () => (
       24KL
     </p>
   </footer>
-);
+  );
+};
 
 export default Footer;

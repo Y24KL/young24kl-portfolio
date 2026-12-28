@@ -6,7 +6,6 @@ export const LIMITS = {
   description: 2000,
   category: 60,
   imageBytes: 25 * 1024 * 1024, // keep in sync with storage.rules
-  videoBytes: 500 * 1024 * 1024,
 };
 
 const str = (v) => (typeof v === 'string' && v ? v : undefined);
@@ -31,7 +30,8 @@ export function fromCmsDoc(id, data = {}) {
       width: num(item.width),
       height: num(item.height),
       layoutSize: item.layoutSize || 'standard',
-      alt: '',
+      caption: str(item.caption) || '',
+      alt: str(item.alt) || '',
     }));
 
   return {
@@ -40,6 +40,7 @@ export function fromCmsDoc(id, data = {}) {
     title: normalizeTitle(data.title) || 'UNTITLED',
     description: typeof data.description === 'string' ? data.description.trim() : '',
     category: typeof data.category === 'string' ? data.category.trim() : '',
+    status: data.status === 'draft' ? 'draft' : 'published',
     media,
   };
 }
@@ -100,14 +101,10 @@ export const categoriesOf = (projects) =>
 
 // Client-side pre-check for admin uploads. storage.rules enforces the same
 // limits server-side; this just gives a clear message before uploading.
+// The portfolio is photography only, so only images are accepted.
 export function validateUpload(file) {
-  const isImage = file.type.startsWith('image/');
-  const isVideo = file.type.startsWith('video/');
-  if (!isImage && !isVideo) return `${file.name}: only image or video files can be uploaded.`;
-  const limit = isImage ? LIMITS.imageBytes : LIMITS.videoBytes;
-  if (file.size > limit) {
-    return `${file.name}: ${isImage ? 'images' : 'videos'} must be under ${Math.round(limit / 1024 / 1024)} MB.`;
-  }
+  if (!file.type.startsWith('image/')) return `${file.name}: only photographs (image files) can be uploaded.`;
+  if (file.size > LIMITS.imageBytes) return `${file.name}: images must be under ${Math.round(LIMITS.imageBytes / 1024 / 1024)} MB.`;
   return null;
 }
 

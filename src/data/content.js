@@ -1,12 +1,13 @@
-// Studio content for the public site. Featured projects, statistics and
-// testimonials are carried over unchanged from the previous site; CMS projects
-// are merged in at runtime (see lib/projects.js).
+// Studio content for the public site. Built-in projects, statistics and
+// testimonials carried over from the previous site; collection copy lives in
+// data/collections.js and CMS projects are merged in at runtime.
 import { photo } from '../lib/media';
 
+// Hero frames, each credited to the collection it belongs to.
 export const heroSlides = [
-  photo('IMG_9204', 'Basketball player driving to the hoop on an outdoor court'),
-  photo('IMG_3599', 'Players contesting a rebound in front of a crowd'),
-  photo('IMG_9217', 'Basketball players mid-game on a blue court'),
+  { ...photo('IMG_9204', 'Basketball player driving to the hoop on an outdoor court'), collection: 'CSC HOD Games' },
+  { ...photo('IMG_4295', 'Friends celebrating with light sticks at a night event'), collection: null },
+  { ...photo('IMG_3599', 'Players contesting a rebound in front of a crowd'), collection: null },
 ];
 
 // Foreground print layered over the hero plate.
@@ -65,34 +66,77 @@ export const archiveFrames = [
   photo('IMG_9217', 'Basketball players mid-game on a blue court'),
 ];
 
-export const behindTheScenes = photo('IMG_9252', 'Player sitting on the court between games');
 export const founderPortrait = photo('ceo-pic', 'Portrait of Gamaliel Godfrey Balanku');
 
+// Photography services. `id` matches the options in the enquiry experience, so
+// "Enquire" on a service opens the booking flow with it already chosen.
+// `image` is only set where the bundled portfolio holds a real photograph of
+// that kind of work; the others show a typographic panel instead.
 export const services = [
   {
+    id: 'portrait',
     num: '01',
-    title: 'Photography',
-    desc: 'High-resolution, stylized portraiture and commercial photography designed to elevate your visual identity.',
-    image: photo('IMG_8716', 'Studio portrait example'),
+    title: 'Portrait Photography',
+    short: 'Portraits',
+    desc: 'Portraits that look like you on your best day, and feel like you on every other. Unhurried sessions, considered light and direction that puts you at ease.',
+    items: ['Individual portraits', 'Professional headshots', 'Personal branding portraits', 'Creative portraits'],
+    image: photo('IMG_3904', 'Black and white portrait from Shodeinde Hall Week'),
   },
   {
+    id: 'corporate',
     num: '02',
-    title: 'Videography',
-    desc: 'Events, launches and campaigns captured on video with the same cinematic eye we bring to every still.',
-    image: photo('IMG_4341', 'Performer on stage example'),
+    title: 'Corporate Photography',
+    short: 'Corporate',
+    desc: 'Credible, consistent imagery for organisations: executives, teams and the moments that show how your business really works.',
+    items: ['Corporate headshots', 'Executive portraits', 'Team photography', 'Corporate events', 'Business and organisational photography'],
+    image: null,
   },
   {
+    id: 'event',
     num: '03',
-    title: 'Video Editing',
-    desc: 'Cinematic cuts, color grading, and narrative pacing that turn raw footage into compelling stories.',
-    image: photo('IMG_4295', 'Night event example'),
+    title: 'Event Photography',
+    short: 'Events',
+    desc: 'Discreet, complete coverage of the day as it happens: the speeches, the reactions and the details everyone else misses.',
+    items: ['Conferences', 'Church events', 'Campus events', 'Celebrations', 'Special occasions'],
+    image: photo('IMG_4341', 'Performer singing on stage at a night event'),
   },
   {
+    id: 'birthday',
     num: '04',
-    title: 'Motion Graphics',
-    desc: 'Dynamic 2D and 3D animations that bring static concepts to life with industry-standard fluid motion.',
-    image: null, // no motion work in the bundled assets; the card shows the brand mark
+    title: 'Birthday & Celebration Photography',
+    short: 'Birthdays',
+    desc: 'Milestones deserve more than phone pictures. Styled birthday portraits and honest coverage of the celebration itself.',
+    items: ['Birthday portraits', 'Personal celebrations', 'Lifestyle photography', 'Special milestone documentation'],
+    image: null,
   },
+  {
+    id: 'church',
+    num: '05',
+    title: 'Church & Ministry Photography',
+    short: 'Church & Ministry',
+    desc: 'Respectful photography of worship and ministry: services, conferences and the leaders who carry the vision.',
+    items: ['Church services', 'Ministry events', 'Conferences', 'Special church celebrations', 'Ministry and leadership portraits'],
+    image: null,
+  },
+  {
+    id: 'lifestyle',
+    num: '06',
+    title: 'Lifestyle & Creative Photography',
+    short: 'Lifestyle & Creative',
+    desc: 'Concept-led shoots with room to experiment: styling, colour and story shaped together from the first idea.',
+    items: ['Lifestyle portraits', 'Creative concepts', 'Personal projects', 'Editorial-inspired photography'],
+    image: photo('IMG_3832', 'Portrait in tinted glasses and a red football shirt'),
+  },
+];
+
+// What the work is built on (About section).
+export const principles = [
+  { title: 'Story before spectacle', text: 'Every session starts with what the photographs need to say, then everything else serves that.' },
+  { title: 'Emotional connection', text: 'The best frames happen when people forget the camera. I work to earn that trust.' },
+  { title: 'Composition', text: 'Lines, layers and negative space, arranged so the eye goes exactly where it should.' },
+  { title: 'Authentic expression', text: 'Direction that brings out who you are, never a borrowed pose.' },
+  { title: 'Intentional light', text: 'Light chosen and shaped on purpose, from soft window glow to hard studio shadow.' },
+  { title: 'Made to last', text: 'Photographs that still mean something years after the moment has passed.' },
 ];
 
 export const stats = [
@@ -121,3 +165,7 @@ export const testimonials = [
 
 export const INSTAGRAM_URL = 'https://instagram.com/24klvisuals';
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xykaaqnn';
+
+// Backdrops for the booking experience and the Let's Connect section.
+export const enquiryBackdrop = photo('IMG_8716', '');
+export const connectBackdrop = photo('IMG_3903', 'Portrait under neon light at Shodeinde Hall Week');

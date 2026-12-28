@@ -10,7 +10,7 @@ const Testimonials = () => {
   const t = testimonials[active];
 
   return (
-    <section aria-labelledby="testimonials-title" className="relative border-y border-white/[0.06] bg-ink-2 py-28 md:py-40">
+    <section aria-labelledby="testimonials-title" className="relative py-28 md:py-40">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <motion.div variants={stagger(0.1)} {...inView} className="lg:col-span-4">
           <motion.p variants={reveal} className="eyebrow mb-6">Kind words</motion.p>

@@ -1,21 +1,28 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Work from './components/Work';
+import About from './components/About';
+import Collections from './components/Collections';
+import CollectionView from './components/CollectionView';
 import FilmStrip from './components/FilmStrip';
 import Services from './components/Services';
-import Vision from './components/Vision';
 import Testimonials from './components/Testimonials';
-import Founder from './components/Founder';
-import Contact from './components/Contact';
+import Connect from './components/Connect';
+import EnquiryExperience from './components/EnquiryExperience';
 import Footer from './components/Footer';
 import Preloader from './components/Preloader';
+import Cursor from './components/Cursor';
 
 import { featuredProjects } from './data/content';
+import { plannedCollections } from './data/collections';
 import { fromCmsDoc, mergeProjects } from './lib/projects';
+import { buildCollections, findBySlug, slugFromPath } from './lib/collections';
+import { EnquiryContext } from './lib/enquiryContext';
+
+const SITE_TITLE = document.title;
 
 const PRELOADER_KEY = 'y24kl-intro-seen';
 
@@ -24,7 +31,7 @@ const PRELOADER_KEY = 'y24kl-intro-seen';
 function useIntro() {
   const [visible, setVisible] = useState(() => {
     try {
-      return !sessionStorage.getItem(PRELOADER_KEY) && !window.location.hash;
+      return !sessionStorage.getItem(PRELOADER_KEY) && !window.location.hash && !slugFromPath(window.location.pathname);
     } catch {
       return false;
     }
@@ -119,35 +126,91 @@ const BackToTop = () => {
   );
 };
 
+// /portfolio/<slug> opens that collection over the home page. Opening pushes
+// a history entry, so the browser back button closes it; deep links work too
+// (vercel.json and public/_redirects serve index.html for every path).
+function useCollectionRoute() {
+  const [slug, setSlug] = useState(() => slugFromPath(window.location.pathname));
+  useEffect(() => {
+    const onPop = () => setSlug(slugFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  const open = useCallback((next, replace = false) => {
+    const url = `/portfolio/${next}`;
+    if (replace && slugFromPath(window.location.pathname)) history.replaceState({ collection: next, pushed: history.state?.pushed }, '', url);
+    else history.pushState({ collection: next, pushed: true }, '', url);
+    setSlug(next);
+  }, []);
+  const close = useCallback(() => {
+    // Opened from this page: go back. Arrived by a shared link: replace with the portfolio.
+    if (history.state?.pushed) history.back();
+    else {
+      history.replaceState(null, '', '/#portfolio');
+      setSlug(null);
+      requestAnimationFrame(() => document.getElementById('portfolio')?.scrollIntoView());
+    }
+  }, []);
+  return { slug, open, close };
+}
+
 const Portfolio = () => {
   const intro = useIntro();
   const cms = useCmsProjects();
-  const projects = useMemo(
-    () => mergeProjects(featuredProjects, cms.projects, { featuredImported: cms.featuredImported }),
+  const collections = useMemo(
+    () => buildCollections(plannedCollections, mergeProjects(featuredProjects, cms.projects, { featuredImported: cms.featuredImported })),
     [cms.projects, cms.featuredImported]
   );
+  const route = useCollectionRoute();
+  const current = route.slug ? findBySlug(collections, route.slug) : null;
+  const next = current ? collections[(collections.indexOf(current) + 1) % collections.length] : null;
+
+  // Unknown collection address once everything has loaded: back to the portfolio.
+  const { slug, close } = route;
+  useEffect(() => {
+    if (slug && !current && cms.status !== 'loading') close();
+  }, [slug, current, cms.status, close]);
+
+  useEffect(() => {
+    document.title = current ? `${current.title} | 24KL Visuals Photography` : SITE_TITLE;
+  }, [current]);
+
+  const [enquiry, setEnquiry] = useState(null); // null | { service, skipWelcome }
+  const enquiryApi = useMemo(() => ({
+    openEnquiry: (service, { skipWelcome = false } = {}) =>
+      setEnquiry({ service: typeof service === 'string' ? service : undefined, skipWelcome }),
+  }), []);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-ink font-sans text-bone">
-      <Preloader visible={intro} />
-      <div className="grain-overlay" aria-hidden />
-      <ScrollProgress />
-      <Navbar />
+    <EnquiryContext.Provider value={enquiryApi}>
+      <div className="min-h-screen overflow-x-clip bg-ink font-sans text-bone">
+        <Preloader visible={intro} />
+        <div className="grain-overlay" aria-hidden />
+        <ScrollProgress />
+        <Navbar />
 
-      <main>
-        <Hero />
-        <Work projects={projects} status={cms.status} />
-        <FilmStrip />
-        <Services />
-        <Vision />
-        <Testimonials />
-        <Founder />
-        <Contact />
-      </main>
+        <main>
+          <Hero />
+          <About />
+          <Collections collections={collections} status={cms.status} onOpen={route.open} />
+          <FilmStrip />
+          <Services />
+          <Testimonials />
+          <Connect />
+        </main>
 
-      <Footer />
-      <BackToTop />
-    </div>
+        <Footer />
+        <BackToTop />
+        <Cursor />
+
+        <AnimatePresence>
+          {current && <CollectionView key={current.slug} collection={current} next={next !== current ? next : null} onClose={route.close} onOpen={route.open} />}
+        </AnimatePresence>
+        <AnimatePresence>
+          {enquiry && <EnquiryExperience initialService={enquiry.service} skipWelcome={enquiry.skipWelcome} onClose={() => setEnquiry(null)} />}
+        </AnimatePresence>
+      </div>
+    </EnquiryContext.Provider>
   );
 };
 

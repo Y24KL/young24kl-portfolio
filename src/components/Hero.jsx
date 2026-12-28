@@ -12,15 +12,16 @@ import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
 import Photo from './Photo';
 import { Magnetic } from './Tilt';
 import { EASE, EASE_FILM, lineRise, stagger, useFinePointer } from '../lib/motion';
+import { useEnquiry } from '../lib/enquiryContext';
 import { heroPrint, heroSlides } from '../data/content';
 
 const SLIDE_MS = 6500;
 const POINTER_SPRING = { stiffness: 60, damping: 18, mass: 0.8 };
 
 const HEADLINE = [
-  <>Creating visual</>,
-  <>masterpieces,</>,
-  <><em className="font-display italic font-medium text-gold-light">one frame</em> at a time.</>,
+  <>Photography</>,
+  <>beyond the</>,
+  <><em className="font-display italic font-medium text-gold-light">ordinary.</em></>,
 ];
 
 function useCarousel(count, autoplay) {
@@ -48,6 +49,7 @@ function useCarousel(count, autoplay) {
 
 const Hero = () => {
   const ref = useRef(null);
+  const { openEnquiry } = useEnquiry();
   const reduce = useReducedMotion();
   const fine = useFinePointer();
   const parallax = fine && !reduce;
@@ -156,14 +158,14 @@ const Hero = () => {
           transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
           className="eyebrow mb-7"
         >
-          24KL Visuals
+          24KL Visuals · Photography
         </motion.p>
 
         <motion.h1
           variants={stagger(0.11, 0.25)}
           initial="hidden"
           animate="visible"
-          className="max-w-[15ch] font-display text-[clamp(2.75rem,8.4vw,8.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-bone"
+          className="max-w-[15ch] font-display text-[clamp(3rem,9vw,9rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-bone"
         >
           {HEADLINE.map((line, i) => (
             <span key={i} className="block overflow-hidden pb-[0.08em]">
@@ -178,18 +180,22 @@ const Hero = () => {
           transition={{ duration: 1, ease: EASE, delay: 0.85 }}
           className="mt-8 flex max-w-xl flex-col gap-8"
         >
-          <p className="text-base leading-relaxed text-mist md:text-lg">
-            A photography, videography, video editing and motion graphics studio — covering
-            sports, campus events, portraits and brand launches with a cinematic eye.
-          </p>
+          <div>
+            <p className="text-lg leading-relaxed text-bone/90 md:text-xl">
+              Capturing the people, personalities and moments that deserve to be remembered.
+            </p>
+            <p className="mt-3 font-display text-base italic text-gold-pale md:text-lg">
+              Creating visual masterpieces, one frame at a time.
+            </p>
+          </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Magnetic>
-              <a href="#work" className="btn btn-gold group w-full sm:w-auto">
-                View Our Work
+              <a href="#portfolio" className="btn btn-gold group w-full sm:w-auto">
+                Explore the portfolio
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </Magnetic>
-            <a href="#contact" className="btn btn-ghost w-full sm:w-auto">Book a Session</a>
+            <button type="button" onClick={() => openEnquiry()} className="btn btn-ghost w-full sm:w-auto">Book a session</button>
           </div>
         </motion.div>
       </motion.div>
@@ -235,8 +241,14 @@ const Hero = () => {
             )}
           </div>
 
+          <p aria-live="polite" className="glass hidden items-center gap-3 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-mist lg:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold-light" aria-hidden />
+            <span className="text-bone">{slide.collection || 'From the archive'}</span>
+            <span className="text-dim">Frame {String(index + 1).padStart(2, '0')}</span>
+          </p>
+
           <a
-            href="#work"
+            href="#portfolio"
             className="hidden items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-mist hover:text-bone md:flex"
           >
             Scroll
