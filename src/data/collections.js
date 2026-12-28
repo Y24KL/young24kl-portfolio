@@ -32,6 +32,7 @@ const bundled = (prefix) => (n, alt, caption = '') => ({ ...photo(`${prefix}-${n
 const cisa = bundled('CISA');
 const agTech = bundled('AGTECH');
 const cePhenom = bundled('CEPHENOM');
+const veek = bundled('VEEK');
 
 export const plannedCollections = [
   {
@@ -109,10 +110,19 @@ export const plannedCollections = [
     service: 'birthday',
     category: 'Birthday',
     description:
-      'A birthday portrait session: personality, style and a milestone worth remembering, framed with intention.',
+      'A birthday portrait session outdoors: an ivy wall, a concrete pillar and a black hoodie, with moods that move from playful to hushed.',
     order: 4,
     status: 'published',
     awaitingPhotos: true,
+    photos: [
+      veek(387514, 'Black and white portrait of a man in a cap holding a finger to his lips', 'Hushed, in black and white.'),
+      veek(387515, 'Man in a black cap and hoodie holding a finger to his lips against green foliage', ''),
+      veek(387511, 'Profile portrait of a man in a hood and cap against an ivy wall', 'Profile against the ivy.'),
+      veek(387510, 'Man in a black hoodie leaning on a concrete pillar with arms folded', ''),
+      veek(387512, 'Profile portrait in a hood and cap, in muted tones', ''),
+      veek(387509, 'Man leaning on a concrete pillar, glancing to the side', ''),
+      veek(387513, 'Smiling man in a black cap and hoodie in front of an ivy wall', ''),
+    ],
   },
 
   // Earlier work that ships with the site. These only add copy and order.

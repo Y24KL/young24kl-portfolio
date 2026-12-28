@@ -107,7 +107,7 @@ export const services = [
     short: 'Birthdays',
     desc: 'Milestones deserve more than phone pictures. Styled birthday portraits and honest coverage of the celebration itself.',
     items: ['Birthday portraits', 'Personal celebrations', 'Lifestyle photography', 'Special milestone documentation'],
-    image: null,
+    image: photo('VEEK-387515', 'Birthday portrait of a man in a black cap and hoodie'),
   },
   {
     id: 'church',
